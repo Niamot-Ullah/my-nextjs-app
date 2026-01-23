@@ -17,14 +17,17 @@ import {
 import AdminDashboard from "./@admin/admin-dashboard/page"
 import UserDashboard from "./@user/user-dashboard/page"
 import React from "react"
+import { userService } from "@/services/user.service"
 
-export default function DashboardLayout({admin,user,children}:{
+export default async function DashboardLayout({admin,user,children}:{
     children:React.ReactNode,
     admin:React.ReactNode,
     user:React.ReactNode,
 }) {
+    const { data } = await userService.getSession()
+    console.log(data.user.role );
     const userInfo = {
-        role:"user"
+        role:data.user.role 
     }
     return (
         <SidebarProvider>
@@ -51,7 +54,7 @@ export default function DashboardLayout({admin,user,children}:{
                     </Breadcrumb>
                 </header>
                 <div>
-                    {userInfo.role==='admin' ? admin:user}
+                    {userInfo.role==='ADMIN' ? admin:user}
                     {/* {children} */}
                     
                 </div>
