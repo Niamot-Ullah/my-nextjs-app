@@ -1,8 +1,8 @@
 "use client";
-
 import { Book, Menu, Sunset, Trees, Zap } from "lucide-react";
-
 import { cn } from "@/lib/utils";
+import logo from '../../assests/37747cc9b410073591a4dda3fb4e066f.png'
+import logo1 from '../../assests/file.svg'
 
 import {
   Accordion,
@@ -97,7 +97,7 @@ const Navbar1 = ({
             {/* Logo */}
             <Link href={logo.url} className="flex items-center gap-2">
               <img
-                src={logo.src}
+                src={logo1}
                 className="max-h-8 dark:invert"
                 alt={logo.alt}
               />

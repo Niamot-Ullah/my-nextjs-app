@@ -1,8 +1,6 @@
 export const dynamic = "force-dynamic";
-
 import BlogCard from "@/components/modules/homepage/BlogCard";
 import { blogService } from "@/services/blog.service";
-import { userService } from "@/services/user.service";
 import { BlogPost } from "@/types";
 
 
@@ -12,13 +10,13 @@ export default async function Home() {
 // const {data,error} = await userService.getSession()
 // console.log(data,error);
 const {data} = await blogService.getBlogPost({
-  isFeatured:true,
+  // isFeatured:true,
   search:"",
 },{
   revalidate: 10
 })
 
-console.log(data.data.data);
+// console.log(data.data.data);
 
 
   return (
